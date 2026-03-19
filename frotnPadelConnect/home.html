@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PadelConnect - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+   <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<header class="shadow">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <div class="brand-text">PADEL<span>CONNECT</span></div>
+        <div class="d-flex align-items-center">
+            <div class="text-end me-3">
+                <span class="d-block small opacity-75">Bentornato, Atleta</span>
+                <strong id="userName">Caricamento...</strong>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=Player&background=FAB95B&color=1A3263" alt="User" class="user-profile-img" id="userAvatar">
+        </div>
+    </div>
+</header>
+
+<div class="container main-content">
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                <button class="nav-link active" id="btn-campi" onclick="showSection('campi')">
+                    <i class="bi bi-trophy me-2"></i> Campi
+                </button>
+                <button class="nav-link" id="btn-partite" onclick="showSection('partite')">
+                    <i class="bi bi-calendar-event me-2"></i> Partite
+                </button>
+                <button class="nav-link" id="btn-certificato" onclick="showSection('certificato')">
+                    <i class="bi bi-file-earmark-medical me-2"></i> Certificato
+                </button>
+                <button class="nav-link logout-btn" onclick="logout()">
+                    <i class="bi bi-box-arrow-right me-2"></i> Log Out
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="content-card">
+              <div id="section-campi" class="dynamic-section">
+    <h1 class="section-title">Prenotazione Campi</h1>
+    <p class="lead mb-4">Scegli il terreno perfetto per la tua sfida.</p>
+    
+    <div class="row g-4" id="campi-container">
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status"></div>
+        </div>
+    </div>
+</div>
+
+                <div id="section-partite" class="dynamic-section d-none">
+                    <h1 class="section-title">Le Tue Partite</h1>
+                    <p class="lead">Gestisci i tuoi match organizzati e i risultati.</p>
+                    <div class="alert alert-warning">Non hai partite in programma questa settimana.</div>
+                </div>
+
+               <div id="section-certificato" class="dynamic-section d-none">
+    <h1 class="section-title">Certificato Medico</h1>
+    
+    <div id="cert-info-box" class="card p-4 mb-4 border-0 shadow-sm" style="background-color: #f8f9fa; border-radius: 15px;">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">Codice Medico</p>
+                <h5 id="disp-codice" class="fw-bold">---</h5>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="mb-1 text-muted small">Data Scadenza</p>
+                <h5 id="disp-scadenza" class="fw-bold">---</h5>
+            </div>
+        </div>
+        <div id="status-badge" class="mt-3"></div>
+    </div>
+
+    <div id="rinnovo-form-container" class="d-none">
+        <div class="alert alert-warning border-0 shadow-sm">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Il tuo certificato è scaduto. Caricane uno nuovo per continuare a prenotare.
+        </div>
+        <form id="formRinnovo" class="card p-4 border-0 shadow-sm">
+            <div class="mb-3">
+                <label class="form-label fw-bold">Nuovo Codice Medico</label>
+                <input type="text" id="newCodice" class="form-control" required placeholder="Es. MED-00000">
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Nuova Data Scadenza</label>
+                <input type="date" id="newData" class="form-control" required>
+            </div>
+            <button type="submit" class="btn w-100 fw-bold" style="background-color: var(--orange); color: var(--dark-blue);">
+                AGGIORNA CERTIFICATO
+            </button>
+        </form>
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container text-center">
+        <div class="row">
+            <div class="col-md-4 mb-3 mb-md-0">
+                <h5>PadelConnect HQ</h5>
+                <p class="small mb-0">Via della Racchetta, 42<br>00100 Roma, Italia</p>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0">
+                <div class="social-icons">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <h5>Supporto</h5>
+                <p class="small mb-0">Email: info@padelconnect.it<br>Tel: +39 06 123 4567</p>
+            </div>
+        </div>
+        <hr class="my-4 opacity-25">
+        <p class="small opacity-50 mb-0">&copy; 2026 PadelConnect - All Rights Reserved</p>
+    </div>
+</footer>
+
+<script src="js/home.js"></script>
+
+</body>
+</html>

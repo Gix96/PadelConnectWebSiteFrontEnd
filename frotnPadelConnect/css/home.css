@@ -1,0 +1,108 @@
+:root {
+            --dark-blue: #1A3263;
+            --light-blue: #547792;
+            --orange: #FAB95B;
+            --sand: #E8E2DB;
+        }
+
+        body {
+            background-color: var(--sand);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 1rem 2rem;
+            border-bottom: 4px solid var(--orange);
+        }
+
+        .user-profile-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--orange);
+            object-fit: cover;
+        }
+
+        .brand-text {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        /* Pulsantiera Verticale */
+        .nav-pills .nav-link {
+            color: var(--dark-blue);
+            background-color: white;
+            margin-bottom: 10px;
+            padding: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-left: 5px solid transparent;
+            transition: all 0.3s;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: white !important;
+            color: var(--dark-blue) !important;
+            border-left-color: var(--orange);
+            transform: translateX(5px);
+        }
+
+        .nav-pills .nav-link:hover:not(.active) {
+            background-color: var(--light-blue);
+            color: white;
+        }
+
+        /* Area Contenuto (Col 9) */
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-family: 'Teko', sans-serif;
+            font-size: 3rem;
+            color: var(--dark-blue);
+            border-bottom: 2px solid var(--sand);
+            margin-bottom: 20px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        .social-icons a {
+            color: var(--orange);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: white;
+        }
+
+        .logout-btn {
+            color: #dc3545 !important;
+        }

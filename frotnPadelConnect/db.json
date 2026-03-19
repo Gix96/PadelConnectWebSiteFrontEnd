@@ -1,0 +1,86 @@
+{
+  "giocatori": [
+    {
+      
+      "nomeCompleto": "Alessandro Riva",
+      "email": "ale.riva@example.it",
+      "posizione": "Sinistra",
+      "idCertificato": "MED-99281",
+      "livello": 3.1,
+      "password": "password123"
+    },
+    {
+      
+      "nomeCompleto": "Giulia Bianchi",
+      "email": "giulia.p@example.it",
+      "posizione": "Destra",
+      "idCertificato": "MED-11045",
+      "livello": 2.5,
+      "password": "securepass88"
+    },
+    {
+      
+      "nomeCompleto": "Marco De Luca",
+      "email": "marco.dl@example.it",
+      "posizione": "Entrambi",
+      "idCertificato": "MED-44321",
+      "livello": 3.5,
+      "password": "padel-master-01"
+    },
+    {
+      
+      "nomeCompleto": "Elena Moretti",
+      "email": "elena.m@example.it",
+      "posizione": "Sinistra",
+      "idCertificato": "MED-77612",
+      "livello": 2.6,
+      "password": "password99"
+    },
+    {
+      
+      "nomeCompleto": "Roberto Esposito",
+      "email": "roby.espo@example.it",
+      "posizione": "Destra",
+      "idCertificato": "MED-00342",
+      "livello": 3.0,
+      "password": "roby-padel-win"
+    }
+  ],
+  "certificati": [
+    {
+      "id": "C-001",
+      "codiceMedico": "MED-99281-XYZ",
+      "dataScadenza": "2023-12-31" 
+    },
+    {
+      "id": "C-002",
+      "codiceMedico": "MED-11045-ABC",
+      "dataScadenza": "2026-10-15"
+    }
+  ], "campi": [
+    {
+      "id": 1,
+      "nome": "Campo Centrale Gold",
+      "foto": "https://images.unsplash.com/photo-1599586120429-48281b6f0ece?q=80&w=800&auto=format&fit=crop",
+      "coperto": true
+    },
+    {
+      "id": 2,
+      "nome": "Padel Court Sud",
+      "foto": "https://media.istockphoto.com/id/2225284756/it/foto/giocatore-di-paddle-tennis-maschio-che-si-lamenta-dopo-aver-perso-un-punto-durante-la-partita.webp?a=1&b=1&s=612x612&w=0&k=20&c=VGAYEHzLQCsn_0gVnxK7VqsVu2z3DHT548EHjZuyRfU=",
+      "coperto": false
+    },
+    {
+      "id": 3,
+      "nome": "Arena Indoor 1",
+      "foto": "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?q=80&w=800&auto=format&fit=crop",
+      "coperto": true
+    },
+    {
+      "id": 4,
+      "nome": "Sunset Court",
+      "foto": "https://images.unsplash.com/photo-1646649851780-d9701b7c3c04?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHBhZGVsfGVufDB8fDB8fHww",
+      "coperto": false
+    }
+  ]
+}

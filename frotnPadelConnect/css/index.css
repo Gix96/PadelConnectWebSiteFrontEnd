@@ -1,0 +1,230 @@
+:root {
+            /* Palette Originale */
+            --dark-blue: #1A3263;
+            --light-blue: #547792;
+            --orange: #FAB95B;
+            --sand: #E8E2DB;
+            
+            /* Varianti per design */
+            --dark-blue-rgb: 26, 50, 99;
+        }
+
+        body {
+            background-color: var(--sand);
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Mantiene il layout pulito su desktop */
+        }
+
+        /* Container principale a tutta altezza */
+        .main-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Card Moderna sdoppiata */
+        .login-structure {
+            background-color: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            width: 1000px;
+            max-width: 100%;
+            height: 600px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* --- Colonna Sinistra: Immagine e Brand --- */
+        .brand-section {
+            background: linear-gradient(135deg, rgba(var(--dark-blue-rgb), 0.9) 0%, rgba(var(--dark-blue-rgb), 0.7) 100%), 
+                        url('https://images.unsplash.com/photo-1626241219614-b845184b9123?q=80&w=1000&auto=format&fit=crop'); /* Immagine Padel Suggestiva */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            width: 50%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* Sovrapposizione grafica (triangolo dinamico) */
+        .brand-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            border-style: solid;
+            border-width: 0 0 100px 100px;
+            border-color: transparent transparent white transparent;
+        }
+
+        .brand-logo {
+            font-family: 'Teko', sans-serif;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1;
+            color: white;
+        }
+        
+        .brand-logo span {
+            color: var(--orange);
+        }
+
+        .brand-motto {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 300px;
+        }
+
+        /* --- Colonna Destra: Form --- */
+        .form-section {
+            width: 50%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--light-blue);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Input stilizzati */
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            color: var(--dark-blue);
+        }
+
+        .form-control {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 1rem 0.75rem;
+            font-weight: 600;
+        }
+
+        .form-control:focus {
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 4px rgba(84, 119, 146, 0.1);
+        }
+
+        /* Bottone d'azione principale */
+        .btn-access {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #112244 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-access:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(26, 50, 99, 0.3);
+            color: white;
+        }
+
+        .btn-access::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-access:hover::after {
+            left: 100%;
+        }
+
+        /* Link secondari */
+        .alt-link {
+            color: var(--light-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .alt-link:hover {
+            color: var(--orange);
+        }
+
+        /* Divisore */
+        .separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #ccc;
+            margin: 30px 0;
+        }
+
+        .separator::before, .separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #eee;
+        }
+
+        .separator:not(:empty)::before { margin-right: .5em; }
+        .separator:not(:empty)::after { margin-left: .5em; }
+
+        /* Bottone Registrazione */
+        .btn-register {
+            background-color: transparent;
+            border: 2px solid var(--orange);
+            color: var(--dark-blue);
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-register:hover {
+            background-color: var(--orange);
+            color: white;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 991px) {
+            body { overflow: auto; }
+            .login-structure {
+                flex-direction: column;
+                height: auto;
+                width: 450px;
+            }
+            .brand-section {
+                width: 100%;
+                height: 250px;
+                padding: 30px;
+            }
+            .brand-section::after { display: none; }
+            .form-section {
+                width: 100%;
+                padding: 40px 30px;
+            }
+            .brand-logo { font-size: 2.5rem; }
+            .main-container { padding: 10px; }
+        }
